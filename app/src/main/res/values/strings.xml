@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">API_POKEMON</string>
+    <string name="splash_tagline">Tu aventura comienza aquí</string>
+    <string name="splash_checking_session">Revisando tu sesión…</string>
+    <string name="nav_team">Mi equipo</string>
+    <string name="nav_trainers">Entrenadores</string>
+    <string name="nav_profile">Perfil</string>
+</resources>
