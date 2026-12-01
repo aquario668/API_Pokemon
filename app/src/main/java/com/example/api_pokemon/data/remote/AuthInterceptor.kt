@@ -12,11 +12,8 @@ class AuthInterceptor(private val tokenManager: TokenManager) : Interceptor {
 
         val token = runBlocking { tokenManager.token.first() }
 
-        val request = chain.request()
-            .newBuilder()
-            .header("Accept", "application/json")
-            .apply { if (token != null) header("Authorization", "Bearer $token") }
-            .build()
+        val request = chain.request().newBuilder().header("Accept", "application/json")
+            .apply { if (token != null) header("Authorization", "Bearer $token") }.build()
         return chain.proceed(request)
     }
 }
