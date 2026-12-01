@@ -1,0 +1,94 @@
+package com.example.api_pokemon.ui.navigation
+
+import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.ui.NavDisplay
+import com.example.api_pokemon.di.AppContainer
+import com.example.api_pokemon.ui.screens.splash.SplashScreen
+
+@Composable
+fun PokeTrainerNavigation(container: AppContainer) {
+    val backStack = rememberNavBackStack(Splash)
+    val navigator = remember(backStack) { Navigator(backStack) }
+    val activity = LocalActivity.current
+
+    val isLoggedIn by container.authRepository.isLoggedIn.collectAsStateWithLifecycle(initialValue = true)
+    LaunchedEffect(isLoggedIn) {
+        if (!isLoggedIn && navigator.current !in listOf(Splash, Login, Register)) {
+            navigator.replaceAll(Login)
+        }
+    }
+
+    Scaffold(
+        contentWindowInsets = WindowInsets(0),
+    ) { padding ->
+        NavDisplay(
+            backStack = backStack,
+            onBack = { if (!navigator.goBack()) activity?.finish() },
+            modifier = Modifier.padding(padding),
+            entryDecorators = listOf(
+                rememberSaveableStateHolderNavEntryDecorator(),
+                rememberViewModelStoreNavEntryDecorator(),
+            ),
+            entryProvider = entryProvider {
+                entry<Splash> {
+                    SplashScreen(
+                        onResult = { logged ->
+                            navigator.replaceAll(if (logged) MyPokemon else Login)
+                        }
+                    )
+                }
+                entry<Login> {
+                    PlaceholderScreen("Pantalla de Iniciar Sesión ")
+                }
+                entry<Register> {
+                    PlaceholderScreen("Pantalla de Registro ")
+                }
+                entry<MyPokemon> {
+                    PlaceholderScreen("Pantalla Mi Equipo ")
+                }
+                entry<CreatePokemon> {
+                    PlaceholderScreen("Pantalla Capturar Pokémon ")
+                }
+                entry<PokemonDetail> { key ->
+                    PlaceholderScreen("Detalle Pokémon #${key.id} ")
+                }
+                entry<EditPokemon> { key ->
+                    PlaceholderScreen("Editar Pokémon #${key.id} ")
+                }
+                entry<Trainers> {
+                    PlaceholderScreen("Lista de Entrenadores ")
+                }
+                entry<TrainerDetail> { key ->
+                    PlaceholderScreen("Detalle Entrenador #${key.id} ")
+                }
+                entry<Profile> {
+                    PlaceholderScreen("Mi Perfil ")
+                }
+            },
+        )
+    }
+}
+
+@Composable
+private fun PlaceholderScreen(label: String) {
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Text(text = label)
+    }
+}
