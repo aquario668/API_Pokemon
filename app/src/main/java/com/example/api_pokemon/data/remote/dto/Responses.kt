@@ -23,3 +23,27 @@ data class PokemonDto(
     val tipos: List<String>
         get() = tipo.split(",").map { it.trim() }.filter { it.isNotEmpty() }
 }
+
+data class AuthResponse(
+    val trainer: TrainerDto,
+    @SerializedName("access_token") val accessToken: String,
+    @SerializedName("token_type") val tokenType: String
+)
+
+data class DataResponse<T>(val data: T)
+data class PageMeta(
+    @SerializedName("current_page") val currentPage: Int,
+    @SerializedName("last_page") val lastPage: Int,
+    val total: Int
+)
+
+data class PageResponse<T>(
+    val data: List<T>,
+    val meta: PageMeta,
+)
+
+data class MessageResponse(val message: String)
+data class ApiErrorResponse(
+    val message: String? = null,
+    val errors: Map<String, List<String>>? = null,
+)
