@@ -5,8 +5,11 @@ import com.example.api_pokemon.data.remote.dto.DataResponse
 import com.example.api_pokemon.data.remote.dto.LoginRequest
 import com.example.api_pokemon.data.remote.dto.MessageResponse
 import com.example.api_pokemon.data.remote.dto.PageResponse
+import com.example.api_pokemon.data.remote.dto.PokemonDto
 import com.example.api_pokemon.data.remote.dto.RegisterRequest
+import com.example.api_pokemon.data.remote.dto.StorePokemonRequest
 import com.example.api_pokemon.data.remote.dto.TrainerDto
+import com.example.api_pokemon.data.remote.dto.UpdatePokemonRequest
 import com.example.api_pokemon.data.remote.dto.UpdateTrainerRequest
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -41,4 +44,23 @@ interface PokeApiService {
 
     @DELETE("trainers/{id}")
     suspend fun deleteTrainer(@Path("id") id: Int): MessageResponse
+
+    //Pokémon//
+    @GET("pokemons")
+    suspend fun getMyPokemon(@Query("page") page: Int = 1): PageResponse<PokemonDto>
+
+    @POST("pokemons")
+    suspend fun createPokemon(@Body body: StorePokemonRequest): DataResponse<PokemonDto>
+
+    @GET("pokemons/{id}")
+    suspend fun getPokemon(@Path("id") id: Int): DataResponse<PokemonDto>
+
+    @PATCH("pokemons/{id}")
+    suspend fun updatePokemon(
+        @Path("id") id: Int,
+        @Body body: UpdatePokemonRequest,
+    ): DataResponse<PokemonDto>
+
+    @DELETE("pokemons/{id}")
+    suspend fun deletePokemon(@Path("id") id: Int): MessageResponse
 }
