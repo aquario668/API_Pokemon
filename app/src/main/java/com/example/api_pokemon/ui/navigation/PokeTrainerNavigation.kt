@@ -23,6 +23,8 @@ import com.example.api_pokemon.di.AppContainer
 import com.example.api_pokemon.ui.screens.splash.SplashScreen
 import com.example.api_pokemon.ui.screens.auth.LoginScreen
 import com.example.api_pokemon.ui.screens.auth.RegisterScreen
+import com.example.api_pokemon.ui.screens.pokemon.PokemonDetailScreen
+import com.example.api_pokemon.ui.screens.pokemon.PokemonFormScreen
 import com.example.api_pokemon.ui.screens.pokemon.PokemonListScreen
 
 @Composable
@@ -75,14 +77,26 @@ fun PokeTrainerNavigation(container: AppContainer) {
                         onAddClick = { navigator.navigate(CreatePokemon) },
                     )
                 }
+
                 entry<CreatePokemon> {
-                    PlaceholderScreen("Pantalla Capturar Pokémon ")
+                    PokemonFormScreen(
+                        onBack = { navigator.goBack() },
+                        onSaved = { id -> navigator.replaceTop(PokemonDetail(id)) },
+                    )
+
                 }
+
                 entry<PokemonDetail> { key ->
-                    PlaceholderScreen("Detalle Pokémon #${key.id} ")
+                    PokemonDetailScreen(
+                        id = key.id,
+                        onBack = { navigator.goBack() },
+                        onEdit = { navigator.navigate(EditPokemon(key.id)) },
+                        onTrainerClick = { trainerId -> navigator.navigate(TrainerDetail(trainerId)) },
+                    )
                 }
+
                 entry<EditPokemon> { key ->
-                    PlaceholderScreen("Editar Pokémon #${key.id} ")
+                    PlaceholderScreen("Editar Pokemon #${key.id} ")
                 }
                 entry<Trainers> {
                     PlaceholderScreen("Lista de Entrenadores ")
