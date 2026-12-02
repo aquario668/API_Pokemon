@@ -19,7 +19,9 @@ data class PokemonDto(
     val tipo: String,
     val nivel: Int,
     @SerializedName("sprite_url") val spriteUrl: String?,
+    val trainer: TrainerDto? = null,
 ) {
+
     val tipos: List<String>
         get() = tipo.split(",").map { it.trim() }.filter { it.isNotEmpty() }
 }
