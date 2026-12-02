@@ -21,6 +21,8 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.example.api_pokemon.di.AppContainer
 import com.example.api_pokemon.ui.screens.splash.SplashScreen
+import com.example.api_pokemon.ui.screens.auth.LoginScreen
+import com.example.api_pokemon.ui.screens.auth.RegisterScreen
 
 @Composable
 fun PokeTrainerNavigation(container: AppContainer) {
@@ -55,10 +57,16 @@ fun PokeTrainerNavigation(container: AppContainer) {
                     )
                 }
                 entry<Login> {
-                    PlaceholderScreen("Pantalla de Iniciar Sesión ")
+                    LoginScreen(
+                        onLoggedIn = { navigator.replaceAll(MyPokemon) },
+                        onRegisterClick = { navigator.navigate(Register) },
+                    )
                 }
                 entry<Register> {
-                    PlaceholderScreen("Pantalla de Registro ")
+                    RegisterScreen(
+                        onBack = { navigator.goBack() },
+                        onRegistered = { navigator.replaceAll(MyPokemon) },
+                    )
                 }
                 entry<MyPokemon> {
                     PlaceholderScreen("Pantalla Mi Equipo ")
