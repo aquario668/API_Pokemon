@@ -23,6 +23,7 @@ import com.example.api_pokemon.di.AppContainer
 import com.example.api_pokemon.ui.screens.splash.SplashScreen
 import com.example.api_pokemon.ui.screens.auth.LoginScreen
 import com.example.api_pokemon.ui.screens.auth.RegisterScreen
+import com.example.api_pokemon.ui.screens.pokemon.PokemonListScreen
 
 @Composable
 fun PokeTrainerNavigation(container: AppContainer) {
@@ -69,7 +70,10 @@ fun PokeTrainerNavigation(container: AppContainer) {
                     )
                 }
                 entry<MyPokemon> {
-                    PlaceholderScreen("Pantalla Mi Equipo ")
+                    PokemonListScreen(
+                        onPokemonClick = { id -> navigator.navigate(PokemonDetail(id)) },
+                        onAddClick = { navigator.navigate(CreatePokemon) },
+                    )
                 }
                 entry<CreatePokemon> {
                     PlaceholderScreen("Pantalla Capturar Pokémon ")
