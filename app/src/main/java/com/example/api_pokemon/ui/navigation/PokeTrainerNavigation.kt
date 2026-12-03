@@ -27,6 +27,8 @@ import com.example.api_pokemon.ui.screens.pokemon.EditPokemonScreen
 import com.example.api_pokemon.ui.screens.pokemon.PokemonDetailScreen
 import com.example.api_pokemon.ui.screens.pokemon.PokemonFormScreen
 import com.example.api_pokemon.ui.screens.pokemon.PokemonListScreen
+import com.example.api_pokemon.ui.screens.trainers.TrainerDetailScreen
+import com.example.api_pokemon.ui.screens.trainers.TrainerListScreen
 
 @Composable
 fun PokeTrainerNavigation(container: AppContainer) {
@@ -104,10 +106,17 @@ fun PokeTrainerNavigation(container: AppContainer) {
                     )
                 }
                 entry<Trainers> {
-                    PlaceholderScreen("Lista de Entrenadores ")
+                    TrainerListScreen(
+                    onTrainerClick = { id -> navigator.navigate(TrainerDetail(id)) },
+                )
                 }
                 entry<TrainerDetail> { key ->
-                    PlaceholderScreen("Detalle Entrenador #${key.id} ")
+                    TrainerDetailScreen(
+                        id = key.id,
+                        onBack = { navigator.goBack() },
+                        onPokemonClick = { pokemonId -> navigator.navigate(PokemonDetail(pokemonId)) },
+                        onEditProfile = { navigator.switchTab(TopLevelDestination.PROFILE) },
+                    )
                 }
                 entry<Profile> {
                     PlaceholderScreen("Mi Perfil ")

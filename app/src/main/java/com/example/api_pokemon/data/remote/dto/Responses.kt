@@ -9,6 +9,7 @@ data class TrainerDto(
     val email: String,
     val region: String,
     @SerializedName("pokemon_count") val pokemonCount: Int? = null,
+    @SerializedName("created_at") val createdAt: String? = null,
     val pokemon: List<PokemonDto>? = null,
 )
 
