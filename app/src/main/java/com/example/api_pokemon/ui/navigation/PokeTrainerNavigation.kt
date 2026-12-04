@@ -27,6 +27,7 @@ import com.example.api_pokemon.ui.screens.pokemon.EditPokemonScreen
 import com.example.api_pokemon.ui.screens.pokemon.PokemonDetailScreen
 import com.example.api_pokemon.ui.screens.pokemon.PokemonFormScreen
 import com.example.api_pokemon.ui.screens.pokemon.PokemonListScreen
+import com.example.api_pokemon.ui.screens.profile.ProfileScreen
 import com.example.api_pokemon.ui.screens.trainers.TrainerDetailScreen
 import com.example.api_pokemon.ui.screens.trainers.TrainerListScreen
 
@@ -119,7 +120,7 @@ fun PokeTrainerNavigation(container: AppContainer) {
                     )
                 }
                 entry<Profile> {
-                    PlaceholderScreen("Mi Perfil ")
+                    ProfileScreen(onSessionClosed = { navigator.replaceAll(Login) })
                 }
             },
         )
