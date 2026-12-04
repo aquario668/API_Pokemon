@@ -53,9 +53,33 @@ class PokemonListViewModel(
                 _uiState.value = UiState.Loading
             }
 
-            _uiState.value = when (val result = repository.getMyPokemon()) {
-                is ApiResult.Success -> UiState.Success(result.data.data)
-                is ApiResult.Error -> UiState.Error(result.message, result.code)
+            var currentPage = 1
+            var lastPage: Int
+            val allPokemons = mutableListOf<PokemonDto>()
+            var hasError = false
+            var errorMessage = ""
+            var errorCode: Int? = null
+
+            do {
+                when (val result = repository.getMyPokemon(page = currentPage)) {
+                    is ApiResult.Success -> {
+                        allPokemons.addAll(result.data.data)
+                        lastPage = result.data.meta.lastPage
+                        currentPage++
+                    }
+                    is ApiResult.Error -> {
+                        hasError = true
+                        errorMessage = result.message
+                        errorCode = result.code
+                        break
+                    }
+                }
+            } while (currentPage <= lastPage)
+
+            _uiState.value = if (hasError && allPokemons.isEmpty()) {
+                UiState.Error(errorMessage, errorCode)
+            } else {
+                UiState.Success(allPokemons)
             }
             _isRefreshing.value = false
         }

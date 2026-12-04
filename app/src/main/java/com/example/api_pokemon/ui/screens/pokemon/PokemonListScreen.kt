@@ -72,6 +72,7 @@ fun PokemonListScreen(
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(Unit) {
+        viewModel.load()
         viewModel.messages.collect { snackbarHostState.showSnackbar(it) }
     }
 
