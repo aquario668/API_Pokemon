@@ -72,7 +72,7 @@ class TrainerListViewModel(
         _searchQuery.value = query
     }
 
-    fun load(isPullToRefresh: Boolean = false, page: Int = 1) {
+    fun load(isPullToRefresh: Boolean = false) {
         viewModelScope.launch {
             if (isPullToRefresh) {
                 _isRefreshing.value = true
@@ -80,9 +80,33 @@ class TrainerListViewModel(
                 _rawState.value = UiState.Loading
             }
 
-            _rawState.value = when (val result = trainerRepository.getTrainers(page = page)) {
-                is ApiResult.Success -> UiState.Success(result.data.data)
-                is ApiResult.Error -> UiState.Error(result.message, result.code)
+            var currentPage = 1
+            var lastPage: Int
+            val allTrainers = mutableListOf<TrainerDto>()
+            var hasError = false
+            var errorMessage = ""
+            var errorCode: Int? = null
+
+            do {
+                when (val result = trainerRepository.getTrainers(page = currentPage)) {
+                    is ApiResult.Success -> {
+                        allTrainers.addAll(result.data.data)
+                        lastPage = result.data.meta.lastPage
+                        currentPage++
+                    }
+                    is ApiResult.Error -> {
+                        hasError = true
+                        errorMessage = result.message
+                        errorCode = result.code
+                        break
+                    }
+                }
+            } while (currentPage <= lastPage)
+
+            _rawState.value = if (hasError && allTrainers.isEmpty()) {
+                UiState.Error(errorMessage, errorCode)
+            } else {
+                UiState.Success(allTrainers)
             }
             _isRefreshing.value = false
         }

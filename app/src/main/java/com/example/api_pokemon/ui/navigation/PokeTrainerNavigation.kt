@@ -22,6 +22,7 @@ import androidx.navigation3.ui.NavDisplay
 import com.example.api_pokemon.di.AppContainer
 import com.example.api_pokemon.ui.screens.splash.SplashScreen
 import com.example.api_pokemon.ui.screens.auth.LoginScreen
+import com.example.api_pokemon.ui.components.PokeTrainerNavigationBar
 import com.example.api_pokemon.ui.screens.auth.RegisterScreen
 import com.example.api_pokemon.ui.screens.pokemon.EditPokemonScreen
 import com.example.api_pokemon.ui.screens.pokemon.PokemonDetailScreen
@@ -44,8 +45,20 @@ fun PokeTrainerNavigation(container: AppContainer) {
         }
     }
 
+    val currentTopLevelDestination = TopLevelDestination.entries.firstOrNull { it.key == navigator.current }
+
     Scaffold(
         contentWindowInsets = WindowInsets(0),
+        bottomBar = {
+            if (currentTopLevelDestination != null) {
+                PokeTrainerNavigationBar(
+                    selected = currentTopLevelDestination,
+                    onSelect = { destination ->
+                        navigator.switchTab(destination)
+                    }
+                )
+            }
+        }
     ) { padding ->
         NavDisplay(
             backStack = backStack,
